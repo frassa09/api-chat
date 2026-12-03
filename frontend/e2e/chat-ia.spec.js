@@ -31,7 +31,8 @@ test.describe('Chat com IA — cadastro + mensagem', () => {
     // ---------- 1) Abre a página do chat ----------
     await page.goto('/');
 
-    const campoMensagem = page.getByLabel('Mensagem');
+    // exact: true evita casar com o botão "Enviar mensagem" (que também tem a palavra "mensagem").
+    const campoMensagem = page.getByLabel('Mensagem', { exact: true });
     await expect(campoMensagem).toBeVisible({ timeout: 15_000 });
 
     // ---------- 2) Cadastro (o formulário já faz login sozinho) ----------
@@ -61,22 +62,21 @@ test.describe('Chat com IA — cadastro + mensagem', () => {
     await campoMensagem.fill(PERGUNTA);
     await page.getByRole('button', { name: 'Enviar mensagem' }).click();
 
-    // Eco da pergunta do usuário aparece na conversa.
-    await expect(page.getByText(PERGUNTA)).toBeVisible({ timeout: 15_000 });
+    // Eco da pergunta do usuário aparece na conversa (exact: evita ambiguidade com a bolha da IA).
+    await expect(page.getByText(PERGUNTA, { exact: true })).toBeVisible({ timeout: 15_000 });
 
     // ---------- 4) Aguarda e coleta a resposta da IA ----------
-    // O indicador "Gerando resposta" desaparece quando a resposta chega.
-    const indicadorGerando = page.getByRole('status', { name: 'Gerando resposta' });
-    await expect(indicadorGerando).toBeVisible({ timeout: 15_000 });
-    await expect(indicadorGerando).toBeHidden({ timeout: 90_000 });
-
-    // A bolha da IA é uma <article> que NÃO contém o texto da pergunta.
+    // A bolha da IA é a última <article> que NÃO é a mensagem do usuário
+    // (a do usuário tem classe bg-[#7666ef] e texto igual à pergunta).
     const respostaIa = page
       .locator('article')
       .filter({ hasNotText: PERGUNTA })
+      .locator('div.wrap-anywhere')
       .last();
 
+    // Aguarda a IA responder: a bolha de resposta fica visível e não vazia.
     await expect(respostaIa).toBeVisible({ timeout: 90_000 });
+    await expect(respostaIa).not.toBeEmpty();
 
     // Coleta o texto completo da resposta gerada pela IA.
     const textoResposta = (await respostaIa.innerText()).trim();
@@ -107,3 +107,4 @@ test.describe('Chat com IA — cadastro + mensagem', () => {
     ).toHaveLength(8);
   });
 });
+

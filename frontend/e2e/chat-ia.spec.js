@@ -69,15 +69,18 @@ test.describe('Chat com IA - cadastro + mensagem', () => {
     await campoMensagem.fill(PERGUNTA);
     await page.getByRole('button', { name: 'Enviar mensagem' }).click();
 
-    // A pergunta aparece na conversa (bolha do usuario).
-    await expect(page.getByText(PERGUNTA, { exact: true })).toBeVisible({ timeout: 15_000 });
+    // A pergunta aparece na conversa DENTRO da bolha do usuario.
+    // (getByText solto casaria tambem com o <h1> do titulo da conversa, que
+    //  recebe a pergunta como titulo gerado pela IA -> strict mode violation.)
+    const bolhaUsuario = page.locator('[data-testid="mensagem"][data-role="user"]');
+    await expect(
+      bolhaUsuario.locator('[data-testid="mensagem-conteudo"]').filter({ hasText: PERGUNTA }),
+    ).toBeVisible({ timeout: 20_000 });
 
     // ---------- 4) Aguarda e coleta a resposta da IA ----------
-    // A resposta da IA e o ultimo <article> cujo texto NAO e a pergunta.
+    // A resposta da IA e a ULTIMA bolha com data-role="assistant".
     const respostaIa = page
-      .locator('article')
-      .filter({ hasNotText: PERGUNTA })
-      .locator('div.wrap-anywhere')
+      .locator('[data-testid="mensagem"][data-role="assistant"] [data-testid="mensagem-conteudo"]')
       .last();
 
     await expect(respostaIa).toBeVisible({ timeout: 120_000 });

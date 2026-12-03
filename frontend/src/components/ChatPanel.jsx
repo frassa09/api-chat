@@ -75,14 +75,21 @@ export default function ChatPanel({ conversation, onSubmit, sending, loading, er
             {conversation.messages.map((message) => {
               const isUser = message.role === 'user';
               return (
-                <article key={message.id} className={`flex max-w-[95%] gap-3 sm:max-w-[84%] ${isUser ? 'ml-auto justify-end' : ''}`}>
+                <article
+                  key={message.id}
+                  data-testid="mensagem"
+                  data-role={message.role}
+                  className={`flex max-w-[95%] gap-3 sm:max-w-[84%] ${isUser ? 'ml-auto justify-end' : ''}`}
+                >
                   {!isUser && (
                     <span className="grid size-[33px] shrink-0 place-items-center rounded-[10px] bg-[#efebff] text-[#7b6af0]">
                       <Icon name="sparkle" size={19} />
                     </span>
                   )}
                   <div className="flex min-w-0 flex-col gap-2">
-                    <div className={`wrap-anywhere whitespace-pre-wrap rounded-[17px] px-4 py-3 text-[13px] leading-[1.75] sm:px-[18px] sm:py-[14px] sm:text-sm ${
+                    <div
+                      data-testid="mensagem-conteudo"
+                      className={`wrap-anywhere whitespace-pre-wrap rounded-[17px] px-4 py-3 text-[13px] leading-[1.75] sm:px-[18px] sm:py-[14px] sm:text-sm ${
                       isUser
                         ? 'rounded-br-[5px] border border-[#7666ef] bg-[#7666ef] text-white shadow-[0_8px_18px_#6e5de91e]'
                         : 'rounded-tl-[5px] border border-[#edf0f6] bg-white text-[#41495a] shadow-[0_3px_15px_#24284307]'

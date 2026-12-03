@@ -5,13 +5,13 @@ import { fakeUser } from './helpers/user.js';
 /**
  * OBJETIVO DO TESTE
  * ---------------------------------------------------------
- * Validar o fluxo principal do chat de ponta a ponta:
- *   1. Abrir a pagina do chat.
- *   2. Cadastrar um usuario (o formulario ja faz login automaticamente).
- *   3. Enviar a mensagem pedindo os 8 planetas em ordem de distancia do Sol.
- *   4. Aguardar e coletar a resposta gerada pela IA.
+ * Fluxo principal do chat, de ponta a ponta:
+ *   1. Abre a pagina do chat.
+ *   2. Cadastra um usuario (o formulario ja faz login automaticamente).
+ *   3. Envia a mensagem pedindo os 8 planetas em ordem de distancia do Sol.
+ *   4. Aguarda e coleta a resposta gerada pela IA.
  *
- * O usuario NAO e removido (mantido para conferencia do historico).
+ * O usuario NAO e removido (fica para conferencia do historico).
  * Cada execucao cria um e-mail unico com numero aleatorio.
  */
 const PERGUNTA =
@@ -22,6 +22,14 @@ const PLANETAS = [
   'Júpiter', 'Saturno', 'Urano', 'Netuno',
 ];
 
+// Seletores estaveis (data-testid definidos no ChatPanel.jsx).
+const SELETOR = {
+  bolhas: '[data-testid="mensagem"]',
+  conteudo: '[data-testid="mensagem-conteudo"]',
+  usuario: '[data-testid="mensagem"][data-role="user"]',
+  ia: '[data-testid="mensagem"][data-role="assistant"]',
+};
+
 test.describe('Chat com IA - cadastro + mensagem', () => {
   test('cadastra usuario, envia a mensagem e recebe a resposta da IA', async ({ page }) => {
     const user = fakeUser();
@@ -30,37 +38,29 @@ test.describe('Chat com IA - cadastro + mensagem', () => {
     // ---------- 1) Abre a pagina do chat ----------
     await page.goto('/');
 
-    // Campo de mensagem: 'exact' evita casar com o botao "Enviar mensagem".
+    // 'exact' evita casar com o botao "Enviar mensagem".
     const campoMensagem = page.getByLabel('Mensagem', { exact: true });
     await expect(campoMensagem).toBeVisible({ timeout: 15_000 });
 
-    // ---------- 2) Cadastro ----------
-    // O botao "Entrar" (topo direito / UserMenu) esta SEMPRE visivel quando
-    // ninguem esta logado. Ele nao tem aria-label; o texto acessivel e "Entrar".
+    // ---------- 2) Cadastro (registra + loga numa acao) ----------
     const btnEntrar = page.getByRole('button', { name: 'Entrar', exact: true });
     await expect(btnEntrar).toBeVisible({ timeout: 10_000 });
     await btnEntrar.click();
 
-    // O modal abre com role="dialog". Escopamos tudo DENTRO do modal para
-    // nao confundir com o botao "Entrar" que fica fora dele.
     const modal = page.getByRole('dialog');
     await expect(modal).toBeVisible({ timeout: 10_000 });
 
-    // Clica na aba "Criar conta" (e um botao com aria-pressed, nao o heading nem o submit).
+    // Aba "Criar conta" (botao; 'exact' evita o titulo e o submit).
     await modal.getByRole('button', { name: 'Criar conta', exact: true }).click();
-
-    // Confirma a troca de modo: o campo Nome aparece so no cadastro.
     await expect(modal.getByLabel('Nome')).toBeVisible({ timeout: 5_000 });
 
-    // Preenche os 3 campos do cadastro.
     await modal.getByLabel('Nome').fill(user.name);
     await modal.getByLabel('E-mail').fill(user.email);
     await modal.getByLabel('Senha').fill(user.password);
 
-    // "Criar conta e entrar": chama register() + login() na mesma acao.
     await modal.getByRole('button', { name: 'Criar conta e entrar' }).click();
 
-    // Depois do cadastro+login: o modal fecha e o UserMenu mostra o nome.
+    // Modal fecha e o UserMenu (title=email) aparece no lugar do botao Entrar.
     await expect(modal).toBeHidden({ timeout: 25_000 });
     await expect(page.getByTitle(user.email)).toBeVisible({ timeout: 25_000 });
 
@@ -69,20 +69,17 @@ test.describe('Chat com IA - cadastro + mensagem', () => {
     await campoMensagem.fill(PERGUNTA);
     await page.getByRole('button', { name: 'Enviar mensagem' }).click();
 
-    // A pergunta aparece na conversa DENTRO da bolha do usuario.
-    // (getByText solto casaria tambem com o <h1> do titulo da conversa, que
-    //  recebe a pergunta como titulo gerado pela IA -> strict mode violation.)
-    const bolhaUsuario = page.locator('[data-testid="mensagem"][data-role="user"]');
-    await expect(
-      bolhaUsuario.locator('[data-testid="mensagem-conteudo"]').filter({ hasText: PERGUNTA }),
-    ).toBeVisible({ timeout: 20_000 });
+    // A pergunta aparece DENTRO da bolha do usuario (o texto tambem vira o
+    // titulo <h1> gerado pela IA, por isso NAO usamos getByText solto).
+    const bolhaUsuario = page.locator(SELETOR.usuario);
+    await expect(bolhaUsuario.locator(SELETOR.conteudo)).toHaveCount(1, { timeout: 25_000 });
+    await expect(bolhaUsuario.locator(SELETOR.conteudo).first()).toContainText(PERGUNTA);
 
     // ---------- 4) Aguarda e coleta a resposta da IA ----------
-    // A resposta da IA e a ULTIMA bolha com data-role="assistant".
-    const respostaIa = page
-      .locator('[data-testid="mensagem"][data-role="assistant"] [data-testid="mensagem-conteudo"]')
-      .last();
+    const bolhaIa = page.locator(SELETOR.ia);
+    await expect(bolhaIa).toHaveCount(1, { timeout: 120_000 });
 
+    const respostaIa = bolhaIa.locator(SELETOR.conteudo).last();
     await expect(respostaIa).toBeVisible({ timeout: 120_000 });
 
     const textoResposta = (await respostaIa.innerText()).trim();
@@ -90,21 +87,18 @@ test.describe('Chat com IA - cadastro + mensagem', () => {
 
     console.log('\n===== RESPOSTA DA IA =====\n' + textoResposta + '\n==========================\n');
 
-    // Grava a resposta em arquivo como evidencia.
+    // Evidencias.
     fs.mkdirSync('e2e/reports', { recursive: true });
     fs.writeFileSync(
       'e2e/reports/resposta-ia.txt',
       `Usuario: ${user.email}\n\nPergunta: ${PERGUNTA}\n\nResposta da IA:\n${textoResposta}\n`,
       'utf8',
     );
-
     await page.screenshot({ path: 'e2e/reports/resposta-ia.png', fullPage: true });
 
     // ---------- 5) Valida a resposta ----------
-    const respostaNormalizada = textoResposta.toLocaleLowerCase('pt-BR');
-    const encontrados = PLANETAS.filter((p) =>
-      respostaNormalizada.includes(p.toLocaleLowerCase('pt-BR')),
-    );
+    const normalizada = textoResposta.toLocaleLowerCase('pt-BR');
+    const encontrados = PLANETAS.filter((p) => normalizada.includes(p.toLocaleLowerCase('pt-BR')));
     expect(
       encontrados,
       `A IA deveria citar os 8 planetas. Encontrados: ${encontrados.join(', ')}`,

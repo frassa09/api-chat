@@ -1,0 +1,158 @@
+[
+  {
+    "id": "394d5c21-c229-467f-9289-06a266acba03",
+    "title": "responda ok",
+    "model": "equilibrado",
+    "updatedAt": "2026-12-03T23:04:51.437Z",
+    "messages": [
+      {
+        "id": "5b2ca296-b749-4d13-b06d-236561041a1e",
+        "role": "user",
+        "content": "responda ok",
+        "createdAt": "2026-12-03T23:04:51.437Z"
+      },
+      {
+        "id": "f5f68b3c-2c73-4492-a2b3-6ef47a8c7030",
+        "role": "assistant",
+        "content": "Claro! Sua mensagem foi recebida: “responda ok”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:04:51.437Z"
+      }
+    ]
+  },
+  {
+    "id": "6897f117-5bd2-4624-9886-e043a5d4dc8e",
+    "title": "Me ajude a planejar um projeto",
+    "model": "rapido",
+    "updatedAt": "2026-12-03T23:04:29.765Z",
+    "messages": [
+      {
+        "id": "074757b9-e15c-478f-a1cf-25b5199373aa",
+        "role": "user",
+        "content": "Me ajude a planejar um projeto",
+        "createdAt": "2026-12-03T23:03:20.833Z"
+      },
+      {
+        "id": "bac86740-1ab9-498c-9712-ac183576426a",
+        "role": "assistant",
+        "content": "Resposta rápida: Sua mensagem foi recebida: “Me ajude a planejar um projeto”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:03:20.833Z"
+      },
+      {
+        "id": "c2ae6dd3-2bd6-4c1d-b708-14eee72f4b04",
+        "role": "user",
+        "content": "oi",
+        "createdAt": "2026-12-03T23:03:44.377Z"
+      },
+      {
+        "id": "1318faa7-2bf5-4924-84fd-e8f833add267",
+        "role": "assistant",
+        "content": "Resposta rápida: Sua mensagem foi recebida: “oi”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:03:44.377Z"
+      },
+      {
+        "id": "2d327b0a-3be1-4e48-8cbc-054580aff6cd",
+        "role": "user",
+        "content": "responda apenas ok",
+        "createdAt": "2026-12-03T23:04:29.765Z"
+      },
+      {
+        "id": "eaf9cd08-a51c-4d65-80ef-e486bdb5158d",
+        "role": "assistant",
+        "content": "Resposta rápida: Sua mensagem foi recebida: “responda apenas ok”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:04:29.765Z"
+      }
+    ]
+  },
+  {
+    "id": "aa64dd0e-9816-46fe-bf0c-15b5f6ba8644",
+    "title": "teste",
+    "model": "equilibrado",
+    "updatedAt": "2026-12-03T23:03:07.896Z",
+    "messages": [
+      {
+        "id": "22d2cc46-24a6-40b2-a545-588ccec1b2b3",
+        "role": "user",
+        "content": "teste",
+        "createdAt": "2026-12-03T23:02:47.196Z"
+      },
+      {
+        "id": "11679612-be82-437d-b2ca-274530f0deb6",
+        "role": "assistant",
+        "content": "Claro! Sua mensagem foi recebida: “teste”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:02:47.196Z"
+      },
+      {
+        "id": "0316ed01-7235-4023-a5af-45c7d959073b",
+        "role": "user",
+        "content": "qual a temperatura em florianopolis hoje",
+        "createdAt": "2026-12-03T23:03:07.896Z"
+      },
+      {
+        "id": "ef871e02-1024-48bc-a194-acb156385d88",
+        "role": "assistant",
+        "content": "Claro! Sua mensagem foi recebida: “qual a temperatura em florianopolis hoje”. O backend fictício salvou esta conversa e retornou uma resposta de demonstração.",
+        "createdAt": "2026-12-03T23:03:07.896Z"
+      }
+    ]
+  },
+  {
+    "id": "exemplo-react",
+    "title": "Ideias para um projeto React",
+    "model": "equilibrado",
+    "updatedAt": "2026-12-03T21:02:26.178Z",
+    "messages": [
+      {
+        "id": "r-1",
+        "role": "user",
+        "content": "Como organizar os componentes de um projeto React?",
+        "createdAt": "2026-12-03T20:56:26.178Z"
+      },
+      {
+        "id": "r-2",
+        "role": "assistant",
+        "content": "Uma boa estrutura separa interface, serviços e estilos. Por exemplo: src/components, src/services e src/index.css (Tailwind CSS). Esta resposta faz parte do histórico de demonstração.",
+        "createdAt": "2026-12-03T21:02:26.178Z"
+      }
+    ]
+  },
+  {
+    "id": "exemplo-api",
+    "title": "Entendendo as APIs REST",
+    "model": "analitico",
+    "updatedAt": "2026-12-02T19:02:26.178Z",
+    "messages": [
+      {
+        "id": "a-1",
+        "role": "user",
+        "content": "O que é uma API REST?",
+        "createdAt": "2026-12-02T18:56:26.178Z"
+      },
+      {
+        "id": "a-2",
+        "role": "assistant",
+        "content": "É uma interface de comunicação baseada em recursos, URLs e métodos HTTP, como GET e POST. Aqui usamos rotas REST simuladas para carregar e salvar conversas.",
+        "createdAt": "2026-12-02T19:02:26.178Z"
+      }
+    ]
+  },
+  {
+    "id": "exemplo-rotina",
+    "title": "Planejamento da semana",
+    "model": "rapido",
+    "updatedAt": "2026-11-30T00:02:26.178Z",
+    "messages": [
+      {
+        "id": "s-1",
+        "role": "user",
+        "content": "Me ajude a organizar as tarefas da semana.",
+        "createdAt": "2026-11-29T23:56:26.178Z"
+      },
+      {
+        "id": "s-2",
+        "role": "assistant",
+        "content": "Comece anotando prioridades, prazos e tempo estimado. Depois distribua as atividades pela semana e reserve espaço para imprevistos.",
+        "createdAt": "2026-11-30T00:02:26.178Z"
+      }
+    ]
+  }
+]

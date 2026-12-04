@@ -23,11 +23,15 @@ const PLANETAS = [
 ];
 
 // Seletores estaveis (data-testid definidos no ChatPanel.jsx).
+// ATENCAO: o backend grava o papel da resposta da IA como "ia"
+// (Message.model.js -> ENUM('ia','user')), e o ChatPanel repassa esse valor
+// para data-role. Por isso a bolha da IA e [data-role="ia"], NAO "assistant".
+// Aceitamos os dois para o teste nao quebrar se o backend padronizar depois.
 const SELETOR = {
   bolhas: '[data-testid="mensagem"]',
   conteudo: '[data-testid="mensagem-conteudo"]',
   usuario: '[data-testid="mensagem"][data-role="user"]',
-  ia: '[data-testid="mensagem"][data-role="assistant"]',
+  ia: '[data-testid="mensagem"][data-role="ia"], [data-testid="mensagem"][data-role="assistant"]',
 };
 
 test.describe('Chat com IA - cadastro + mensagem', () => {
